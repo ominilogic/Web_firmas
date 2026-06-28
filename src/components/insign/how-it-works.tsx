@@ -1,0 +1,156 @@
+"use client";
+
+import { motion, useInView, useScroll } from "framer-motion";
+import { useRef } from "react";
+import { ClipboardList, PenTool, CalendarCheck } from "lucide-react";
+import { Reveal, MaskReveal } from "./reveal";
+
+const steps = [
+  {
+    n: "01",
+    icon: ClipboardList,
+    title: "Respondes un breve cuestionario.",
+    body: "Te hacemos 5–7 preguntas sobre tu marca, tu industria y qué quieres proyectar. Tardas menos de 3 minutos. No necesitamos briefings de 40 páginas: necesitamos tu esencia.",
+    detail: "Tiempo estimado: 3 minutos",
+  },
+  {
+    n: "02",
+    icon: PenTool,
+    title: "Diseñamos tu insignia a mano.",
+    body: "Nuestro equipo arma tu insignia con tu foto editorial, tu manifiesto y tu bóveda de casos. En menos de 24 horas, te enviamos tu enlace, tu QR y tus accesos a Wallet por WhatsApp.",
+    detail: "Entrega en < 24 horas por WhatsApp",
+  },
+  {
+    n: "03",
+    icon: CalendarCheck,
+    title: "La usas 14 días en tus eventos reales.",
+    body: "La llevas a tus reuniones, conferencias y cenas. Ves cómo reaccionan tus contactos. Al final del periodo, decides si quieres conservarla en modo PRO o dejarla en básico.",
+    detail: "Prueba de guante blanco · 14 días",
+  },
+];
+
+export function HowItWorks() {
+  const ref = useRef<HTMLElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-100px" });
+
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start center", "end center"],
+  });
+
+  return (
+    <section
+      id="flujo"
+      ref={ref}
+      className="relative py-28 lg:py-40 bg-graphite overflow-hidden"
+    >
+      {/* Patrón sutil */}
+      <div
+        className="absolute inset-0 opacity-[0.04] pointer-events-none"
+        style={{
+          backgroundImage:
+            "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'><g fill='none' stroke='%23B87333' stroke-width='0.3'><circle cx='120' cy='120' r='80'/><circle cx='120' cy='120' r='50'/><circle cx='120' cy='120' r='20'/></g></svg>\")",
+        }}
+      />
+
+      <div className="relative max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[820px] mb-20 lg:mb-28">
+          <div className="flex items-center gap-3 mb-6">
+            <span className="mono-tag">05 · Flujo Concierge</span>
+          </div>
+          <h2 className="font-display font-semibold text-4xl lg:text-5xl xl:text-6xl leading-[1.02] tracking-[-0.02em] text-balance">
+            <MaskReveal>Te entregamos tu primera</MaskReveal>
+            <MaskReveal delay={0.1}>
+              <span className="text-copper-gradient">INSIGN</span> en 3 pasos.
+            </MaskReveal>
+          </h2>
+          <Reveal delay={0.25}>
+            <p className="mt-8 text-lg lg:text-xl text-platinum/65 leading-relaxed max-w-[640px]">
+              Sin aprender otra plataforma. Empiezas con una experiencia de
+              guante blanco: nosotros armamos tu insignia, tú la pruebas en tus
+              eventos y luego decides si la quieres como parte fija de tu marca.
+            </p>
+          </Reveal>
+        </div>
+
+        {/* Timeline */}
+        <div className="relative grid lg:grid-cols-[1fr_2fr] gap-12 lg:gap-20">
+          {/* Línea SVG (desktop) */}
+          <div className="hidden lg:block absolute left-[16.66%] top-0 bottom-0 w-px">
+            <svg
+              className="absolute inset-0 w-full h-full"
+              preserveAspectRatio="none"
+              viewBox="0 0 2 1000"
+              fill="none"
+            >
+              <line
+                x1="1"
+                y1="0"
+                x2="1"
+                y2="1000"
+                stroke="rgba(255,255,255,0.06)"
+                strokeWidth="1"
+              />
+              <line
+                x1="1"
+                y1="0"
+                x2="1"
+                y2="1000"
+                stroke="url(#copperGrad)"
+                strokeWidth="2"
+                className="timeline-progress"
+                style={{
+                  strokeDasharray: 1000,
+                  strokeDashoffset: 1000 - (inView ? 1000 : 0) * scrollYProgress.get(),
+                }}
+              />
+              <defs>
+                <linearGradient id="copperGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#D89048" />
+                  <stop offset="100%" stopColor="#8A5526" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          {/* Pasos */}
+          <div className="lg:col-start-2 space-y-12 lg:space-y-20">
+            {steps.map((s, i) => (
+              <Reveal key={s.n} delay={i * 0.15}>
+                <div className="relative">
+                  {/* Nodo */}
+                  <div className="hidden lg:flex absolute -left-[calc(33.33%+12px)] top-2 w-6 h-6 rounded-full bg-graphite border border-copper/40 items-center justify-center">
+                    <span className="w-2 h-2 rounded-full bg-copper glow-copper" />
+                  </div>
+
+                  <div className="flex items-start gap-5 mb-5">
+                    <div className="font-display text-5xl lg:text-6xl font-semibold text-copper/15 leading-none">
+                      {s.n}
+                    </div>
+                    <div className="shrink-0 w-12 h-12 rounded-xl bg-graphite-soft border border-copper/25 grid place-items-center mt-1">
+                      <s.icon size={20} className="text-copper" strokeWidth={1.5} />
+                    </div>
+                  </div>
+
+                  <h3 className="font-display text-2xl lg:text-3xl font-medium text-platinum tracking-tight leading-tight mb-4">
+                    {s.title}
+                  </h3>
+                  <p className="text-platinum/55 leading-relaxed max-w-[560px] text-lg">
+                    {s.body}
+                  </p>
+
+                  <div className="mt-6 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-copper/5 border border-copper/20">
+                    <span className="w-1.5 h-1.5 rounded-full bg-copper" />
+                    <span className="font-mono-lux text-[10px] uppercase tracking-wider text-copper-bright">
+                      {s.detail}
+                    </span>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
