@@ -743,3 +743,96 @@ html {
   scroll-behavior: smooth;
 }
 
+/* =========================================================
+   PRINT STYLES — Para "Imprimir / Exportar PDF" en legales
+   ========================================================= */
+@media print {
+  /* Forzar fondo blanco y texto negro */
+  body {
+    background: #ffffff !important;
+    color: #0a0a0f !important;
+  }
+  body::before { display: none !important; }
+
+  /* Ocultar elementos no imprimibles */
+  header,
+  footer,
+  aside,
+  .scroll-progress,
+  .back-to-top,
+  .pill-live,
+  button[aria-label="Volver arriba"],
+  button[aria-label="Imprimir o guardar como PDF"],
+  nav[aria-label="Breadcrumb"] {
+    display: none !important;
+  }
+
+  /* Quitar mesh gradient y noise */
+  .mesh-gradient-animated,
+  .mesh-gradient,
+  .cursor-aware,
+  .noise-texture {
+    background: #ffffff !important;
+  }
+  .cursor-aware::before,
+  .noise-texture::after { display: none !important; }
+
+  /* Ajustar tipografía para impresión */
+  .font-display {
+    color: #0a0a0f !important;
+  }
+  .text-copper-gradient {
+    color: #B87333 !important;
+    -webkit-text-fill-color: #B87333 !important;
+    background: none !important;
+  }
+  .text-platinum\/65,
+  .text-platinum\/70,
+  .text-platinum\/55,
+  .text-platinum\/60 {
+    color: #333333 !important;
+  }
+
+  /* Forzar colores reales en tablas y cards */
+  .card-graphite,
+  .bg-graphite {
+    background: #f8f8f8 !important;
+    border-color: #cccccc !important;
+  }
+
+  /* Quitar animaciones */
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Asegurar que el contenido ocupa todo el ancho */
+  main {
+    display: block !important;
+  }
+  .max-w-\[1400px\] {
+    max-width: 100% !important;
+  }
+
+  /* Saltos de página entre secciones legales */
+  section[id] {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Mostrar URLs de los links en impresión */
+  a[href^="http"]::after,
+  a[href^="mailto"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    color: #666666;
+  }
+  a[href^="#"]::after { content: ""; }
+
+  /* Márgenes de página */
+  @page {
+    margin: 2cm;
+    size: A4;
+  }
+}
+

@@ -22,6 +22,8 @@ import {
   AlertTriangle,
   Cookie,
   Settings,
+  Printer,
+  Home,
   type LucideIcon,
 } from "lucide-react";
 import { Navbar } from "./navbar";
@@ -65,6 +67,8 @@ interface LegalLayoutProps {
   titleAccent: string;
   badge: string;
   description: string;
+  /** Slug corto para breadcrumbs y JSON-LD. Ej: "privacidad". */
+  slug: string;
   meta: {
     version: string;
     lastUpdate: string;
@@ -92,6 +96,7 @@ export function LegalLayout({
   titleAccent,
   badge,
   description,
+  slug,
   meta,
   sections,
   children,
@@ -122,6 +127,67 @@ export function LegalLayout({
     return () => observer.disconnect();
   }, [sections]);
 
+  // Inyectar JSON-LD (WebPage + BreadcrumbList) en client
+  useEffect(() => {
+    const SITE_URL = "https://INSIGN.omnilogic.com.mx";
+    const fullTitle = `${title} ${titleAccent}`;
+    const pageUrl = `${SITE_URL}/${slug}`;
+
+    const webPageLd = {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: fullTitle,
+      description: description.substring(0, 160),
+      url: pageUrl,
+      inLanguage: "es-MX",
+      isPartOf: {
+        "@type": "WebSite",
+        name: "INSIGN",
+        url: SITE_URL,
+      },
+      dateModified: "2026-06-29",
+      datePublished: "2026-06-29",
+      breadcrumb: {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Inicio",
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Legal",
+            item: `${SITE_URL}/#faq`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: fullTitle,
+            item: pageUrl,
+          },
+        ],
+      },
+    };
+
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.id = `ld-legal-${slug}`;
+    script.textContent = JSON.stringify(webPageLd);
+
+    // Evitar duplicados
+    const existing = document.getElementById(`ld-legal-${slug}`);
+    if (existing) existing.remove();
+    document.head.appendChild(script);
+
+    return () => {
+      const s = document.getElementById(`ld-legal-${slug}`);
+      if (s) s.remove();
+    };
+  }, [title, titleAccent, description, slug]);
+
   const handleTocClick = (e: React.MouseEvent, id: string) => {
     e.preventDefault();
     const el = document.getElementById(id);
@@ -151,6 +217,30 @@ export function LegalLayout({
         />
 
         <div className="relative max-w-[1400px] mx-auto px-6 lg:px-10 z-10">
+          {/* ── Breadcrumbs ── */}
+          <nav aria-label="Breadcrumb" className="mb-8">
+            <ol className="flex items-center gap-2 text-xs font-mono-lux uppercase tracking-widest text-platinum/40">
+              <li>
+                <a href="/" className="hover:text-copper transition-colors flex items-center gap-1.5">
+                  <Home size={11} />
+                  <span>Inicio</span>
+                </a>
+              </li>
+              <li aria-hidden="true">
+                <ChevronRight size={11} className="text-platinum/20" />
+              </li>
+              <li>
+                <span className="text-platinum/50">Legal</span>
+              </li>
+              <li aria-hidden="true">
+                <ChevronRight size={11} className="text-platinum/20" />
+              </li>
+              <li>
+                <span className="text-copper">{title} {titleAccent}</span>
+              </li>
+            </ol>
+          </nav>
+
           {/* ── Header ── */}
           <div className="max-w-[820px] mb-16 lg:mb-20">
             <div className="flex flex-wrap items-center gap-3 mb-6">
@@ -212,7 +302,9 @@ export function LegalLayout({
                   / Índice
                 </div>
                 <nav className="space-y-1">
-                  {sections.map((s) => (
+                  {sections.map((s) => {
+                    const TocIcon = s.iconName ? ICON_MAP[s.iconName] : null;
+                    return (
                     <a
                       key={s.id}
                       href={`#${s.id}`}
@@ -232,9 +324,21 @@ export function LegalLayout({
                       >
                         {s.number}
                       </span>
+                      {TocIcon && (
+                        <TocIcon
+                          size={12}
+                          strokeWidth={1.5}
+                          className={`shrink-0 mt-0.5 ${
+                            activeSection === s.id
+                              ? "text-copper"
+                              : "text-platinum/30 group-hover:text-copper/60"
+                          }`}
+                        />
+                      )}
                       <span className="leading-snug">{s.title}</span>
                     </a>
-                  ))}
+                    );
+                  })}
                 </nav>
 
                 {/* Sello criptográfico legal */}
@@ -270,12 +374,27 @@ export function LegalLayout({
                       Fin del documento · {meta.version}
                     </span>
                   </div>
-                  <a
-                    href="/"
-                    className="text-copper font-mono-lux text-[10px] uppercase tracking-widest hover:text-copper-bright transition-colors"
-                  >
-                    Volver al inicio →
-                  </a>
+                  <div className="flex flex-wrap items-center gap-4">
+                    <button
+                      onClick={() => {
+                        if (typeof navigator !== "undefined" && "vibrate" in navigator) {
+                          navigator.vibrate(10);
+                        }
+                        window.print();
+                      }}
+                      className="inline-flex items-center gap-2 text-platinum/60 hover:text-copper transition-colors font-mono-lux text-[10px] uppercase tracking-widest group"
+                      aria-label="Imprimir o guardar como PDF"
+                    >
+                      <Printer size={12} className="group-hover:scale-110 transition-transform" />
+                      <span>Imprimir / PDF</span>
+                    </button>
+                    <a
+                      href="/"
+                      className="text-copper font-mono-lux text-[10px] uppercase tracking-widest hover:text-copper-bright transition-colors"
+                    >
+                      Volver al inicio →
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>

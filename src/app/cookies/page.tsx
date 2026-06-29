@@ -40,6 +40,7 @@ export default function CookiesPage() {
       titleAccent="Cookies"
       badge="Sin tracking · v1.0"
       description="INSIGN · Omnilogic usa el mínimo de cookies posible para garantizar el funcionamiento del servicio. No vendemos datos a terceros ni usamos cookies publicitarias."
+      slug="cookies"
       meta={{
         version: "v1.0 · 2026-06-29",
         lastUpdate: "29 jun 2026",

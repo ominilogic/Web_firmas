@@ -46,6 +46,7 @@ export default function TerminosPage() {
       titleAccent="Mandato"
       badge="Servicio · v1.0"
       description="Al usar INSIGN aceptas estos términos. INSIGN es un servicio de concierge-onboarding para profesionales: diseñamos, alojamos y actualizamos tu insignia ejecutiva digital a cambio de una suscripción mensual o anual."
+      slug="terminos"
       meta={{
         version: "v1.0 · 2026-06-29",
         lastUpdate: "29 jun 2026",

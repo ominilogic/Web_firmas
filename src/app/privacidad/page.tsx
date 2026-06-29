@@ -45,6 +45,7 @@ export default function PrivacidadPage() {
       titleAccent="Privacidad"
       badge="GDPR · LFPDPPP · v1.0"
       description="INSIGN · Omnilogic respeta tu privacidad. Esta política describe cómo recogemos, usamos y protegemos tus datos personales, en cumplimiento del Reglamento General de Protección de Datos (GDPR UE 2016/679) y de la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (México)."
+      slug="privacidad"
       meta={{
         version: "v1.0 · 2026-06-29",
         lastUpdate: "29 jun 2026",
