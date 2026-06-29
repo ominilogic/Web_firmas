@@ -1,6 +1,7 @@
 "use client";
 
 import { Reveal, MaskReveal } from "./reveal";
+import { Counter } from "./counter";
 
 const testimonials = [
   {
@@ -109,14 +110,19 @@ export function SocialProof() {
         <Reveal>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/[0.05] rounded-2xl overflow-hidden border border-white/[0.05]">
             {[
-              { v: "412", l: "Ejecutivos activos" },
-              { v: "18", l: "Países" },
-              { v: "98%", l: "Guardados en Wallet" },
-              { v: "4.9", l: "Rating medio" },
+              { v: 412, l: "Ejecutivos activos", prefix: "", suffix: "", decimals: 0 },
+              { v: 18, l: "Países", prefix: "", suffix: "", decimals: 0 },
+              { v: 98, l: "Guardados en Wallet", prefix: "", suffix: "%", decimals: 0 },
+              { v: 4.9, l: "Rating medio", prefix: "", suffix: "", decimals: 1 },
             ].map((m) => (
               <div key={m.l} className="bg-graphite p-8 text-center">
-                <div className="font-display text-4xl lg:text-5xl font-semibold text-platinum">
-                  {m.v}
+                <div className="font-display text-4xl lg:text-5xl font-semibold text-platinum editorial-number">
+                  <Counter
+                    value={m.v}
+                    prefix={m.prefix}
+                    suffix={m.suffix}
+                    decimals={m.decimals}
+                  />
                 </div>
                 <div className="font-mono-lux text-[10px] uppercase tracking-widest text-platinum/40 mt-2">
                   {m.l}

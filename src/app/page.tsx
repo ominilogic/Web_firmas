@@ -14,12 +14,19 @@ import { Pricing } from "@/components/insign/pricing";
 import { FAQ } from "@/components/insign/faq";
 import { Concierge } from "@/components/insign/concierge";
 import { Footer } from "@/components/insign/footer";
+import { CursorSpotlight } from "@/components/insign/cursor-spotlight";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen flex flex-col">
+    <main className="relative min-h-screen flex flex-col mesh-gradient">
+      {/* Cursor spotlight global (no renderiza nada visible) */}
+      <CursorSpotlight />
+
+      {/* Scroll progress bar nativa (CSS scroll-timeline, progressive enhancement) */}
+      <div className="scroll-progress" aria-hidden="true" />
+
       <Navbar />
-      <div className="flex-1">
+      <div className="flex-1 relative">
         {/* Fase 1 — Aspiración */}
         <Hero />
         <MarketParadox />

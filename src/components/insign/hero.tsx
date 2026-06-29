@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { ArrowDown, Wallet, MessageCircle, ShieldCheck } from "lucide-react";
 import { MagneticButton } from "./magnetic-button";
 import { MaskReveal } from "./reveal";
+import { Counter } from "./counter";
 
 export function Hero() {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -23,7 +24,7 @@ export function Hero() {
     <section
       id="top"
       ref={heroRef}
-      className="relative min-h-screen pt-28 lg:pt-32 pb-20 overflow-hidden"
+      className="relative min-h-screen pt-28 lg:pt-32 pb-20 overflow-hidden mesh-gradient-animated cursor-aware"
     >
       {/* Glow ambiental */}
       <div className="absolute inset-0 pointer-events-none">
@@ -40,7 +41,7 @@ export function Hero() {
         }}
       />
 
-      <div className="relative max-w-[1400px] mx-auto px-6 lg:px-10">
+      <div className="relative max-w-[1400px] mx-auto px-6 lg:px-10 z-10">
         <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-16 items-center">
           {/* ── Columna izquierda: copy ── */}
           <div>
@@ -109,13 +110,13 @@ export function Hero() {
               className="mt-14 grid grid-cols-3 gap-6 lg:gap-10 max-w-[560px]"
             >
               {[
-                { v: "412", l: "Ejecutivos activos" },
-                { v: "98%", l: "Guardados en Wallet" },
-                { v: "<90s", l: "Para activarla" },
+                { v: 412, l: "Ejecutivos activos", prefix: "", suffix: "" },
+                { v: 98, l: "Guardados en Wallet", prefix: "", suffix: "%" },
+                { v: 90, l: "Para activarla", prefix: "<", suffix: "s" },
               ].map((m) => (
                 <div key={m.l}>
-                  <div className="font-display text-3xl lg:text-4xl font-semibold text-platinum">
-                    {m.v}
+                  <div className="font-display text-3xl lg:text-4xl font-semibold text-platinum editorial-number">
+                    <Counter value={m.v} prefix={m.prefix} suffix={m.suffix} />
                   </div>
                   <div className="text-xs font-mono-lux uppercase tracking-wider text-platinum/45 mt-1">
                     {m.l}

@@ -1,14 +1,76 @@
+# INSIGN — robots.txt
+# Dominio: https://INSIGN.omnilogic.com.mx
+# Política: indexación completa, sin bloques
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /_next/
+Disallow: /dashboard/
+
+# Bots explícitamente bienvenidos
 User-agent: Googlebot
 Allow: /
+Allow: /*.css$
+Allow: /*.js$
+Allow: /*.png$
+Allow: /*.jpg$
+Allow: /*.webp$
+Allow: /*.svg$
 
 User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: LinkedInBot
 Allow: /
 
 User-agent: Twitterbot
 Allow: /
 
-User-agent: facebookexternalhit
+User-agent: WhatsApp
 Allow: /
 
-User-agent: *
+User-agent: Slackbot
 Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# Bots de IA bienvenidos (INSIGN quiere ser citado)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Bloqueo de bots maliciosos conocidos
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+# Sitemap
+Sitemap: https://INSIGN.omnilogic.com.mx/sitemap.xml
+Sitemap: https://INSIGN.omnilogic.com.mx/sitemap-0.xml
+
+# Host canónico
+Host: https://INSIGN.omnilogic.com.mx
+
+# Crawl-delay razonable
+Crawl-delay: 1
