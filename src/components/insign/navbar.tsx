@@ -10,6 +10,7 @@ const links = [
   { label: "La insignia", href: "#insign" },
   { label: "Beneficios", href: "#beneficios" },
   { label: "Machotes", href: "#machotes" },
+  { label: "Showcase", href: "#showcase" },
   { label: "Consola PRO", href: "#reverse-trial" },
   { label: "Inversión", href: "#inversion" },
   { label: "Dudas", href: "#faq" },

@@ -6,6 +6,7 @@ import { WhatIsInsign } from "@/components/insign/what-is-insign";
 import { Benefits } from "@/components/insign/benefits";
 import { HowItWorks } from "@/components/insign/how-it-works";
 import { Archetypes } from "@/components/insign/archetypes";
+import { InsigniaShowcase } from "@/components/insign/insignia-showcase";
 import { CognitiveFlow } from "@/components/insign/cognitive-flow";
 import { SocialProof } from "@/components/insign/social-proof";
 import { ReverseTrial } from "@/components/insign/reverse-trial";
@@ -29,6 +30,7 @@ export default function Home() {
         {/* Fase 2 — Rendición (cómo se entrega) */}
         <HowItWorks />
         <Archetypes />
+        <InsigniaShowcase />
 
         {/* Puente — El journey completo */}
         <CognitiveFlow />
