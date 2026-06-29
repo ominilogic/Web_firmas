@@ -8,7 +8,8 @@
    ========================================================= */
 
 @theme {
-  /* Paleta cromática — Modo oscuro forzoso */
+  /* Paleta cromática DARK (default de Tailwind)
+     .light sobreescribe después para modo claro. */
   --color-obsidian: #0A0A0F;
   --color-graphite: #15151F;
   --color-graphite-soft: #1A1A24;
@@ -18,6 +19,8 @@
   --color-copper: #B87333;
   --color-copper-bright: #D89048;
   --color-copper-deep: #8A5526;
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+  --color-glass-bg: rgba(21, 21, 31, 0.6);
 
   /* Tipografía */
   --font-display: var(--font-display);
@@ -31,8 +34,8 @@
   --duration-macro: 800ms;
 
   /* Glassmorphism */
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-bg: rgba(21, 21, 31, 0.6);
+  --glass-border: var(--glass-border);
+  --glass-bg: var(--glass-bg);
 }
 
 /* Heredar el resto de tokens de shadcn */
@@ -76,9 +79,91 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-:root {
+/* =========================================================
+   PALETA — MODO LIGHT (default)
+   "Marfil Cálido" — inspirado en papel de algodón Hermès
+   No es blanco puro: reduce fatiga visual y mantiene estatus.
+   ========================================================= */
+:root, .light {
   --radius: 0.75rem;
-  /* Modo oscuro forzoso */
+
+  /* Tokens semánticos LIGHT */
+  --obsidian: #F5F1EA;          /* Fondo marfil cálido (papel algodón) */
+  --graphite: #EAE4DA;          /* Cards bento, fondos secundarios */
+  --graphite-soft: #F0EBE2;     /* Variante más suave */
+  --platinum: #1A1A1F;          /* Texto principal — casi negro con 3% azul */
+  --platinum-dim: rgba(26, 26, 31, 0.65);
+  --platinum-mute: rgba(26, 26, 31, 0.45);
+  --copper: #8A5526;            /* Cobre más oscuro para contraste en light */
+  --copper-bright: #B87333;     /* Cobre clásico para acentos */
+  --copper-deep: #6B3D1A;       /* Cobre profundo para sombras */
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-bg: rgba(245, 241, 234, 0.7);
+
+  /* shadcn tokens LIGHT */
+  --background: #F5F1EA;
+  --foreground: #1A1A1F;
+  --card: #EAE4DA;
+  --card-foreground: #1A1A1F;
+  --popover: #FFFFFF;
+  --popover-foreground: #1A1A1F;
+  --primary: #8A5526;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F0EBE2;
+  --secondary-foreground: #1A1A1F;
+  --muted: #F0EBE2;
+  --muted-foreground: rgba(26, 26, 31, 0.55);
+  --accent: #8A5526;
+  --accent-foreground: #FFFFFF;
+  --destructive: #B91C1C;
+  --border: rgba(0, 0, 0, 0.10);
+  --input: #FFFFFF;
+  --ring: #8A5526;
+  --chart-1: #8A5526;
+  --chart-2: #B87333;
+  --chart-3: #6B3D1A;
+  --chart-4: #5C5C66;
+  --chart-5: #1A1A1F;
+  --sidebar: #F5F1EA;
+  --sidebar-foreground: #1A1A1F;
+  --sidebar-primary: #8A5526;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #EAE4DA;
+  --sidebar-accent-foreground: #1A1A1F;
+  --sidebar-border: rgba(0, 0, 0, 0.10);
+  --sidebar-ring: #8A5526;
+
+  /* Sobrescribir tokens Tailwind para modo light */
+  --color-obsidian: #F5F1EA;
+  --color-graphite: #EAE4DA;
+  --color-graphite-soft: #F0EBE2;
+  --color-platinum: #1A1A1F;
+  --color-platinum-dim: rgba(26, 26, 31, 0.65);
+  --color-platinum-mute: rgba(26, 26, 31, 0.45);
+  --color-copper: #8A5526;
+  --color-copper-bright: #B87333;
+  --color-copper-deep: #6B3D1A;
+  --color-glass-border: rgba(0, 0, 0, 0.08);
+  --color-glass-bg: rgba(245, 241, 234, 0.7);
+}
+
+/* =========================================================
+   PALETA — MODO DARK (clásico INSIGN, manual V8.0)
+   "Obsidian" — negro con 3% azul profundo
+   ========================================================= */
+.dark {
+  --obsidian: #0A0A0F;
+  --graphite: #15151F;
+  --graphite-soft: #1A1A24;
+  --platinum: #E5E4E2;
+  --platinum-dim: rgba(229, 228, 226, 0.65);
+  --platinum-mute: rgba(229, 228, 226, 0.40);
+  --copper: #B87333;
+  --copper-bright: #D89048;
+  --copper-deep: #8A5526;
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-bg: rgba(21, 21, 31, 0.6);
+
   --background: #0A0A0F;
   --foreground: #E5E4E2;
   --card: #15151F;
@@ -112,26 +197,8 @@
   --sidebar-ring: #B87333;
 }
 
-.dark {
-  --background: #0A0A0F;
-  --foreground: #E5E4E2;
-  --card: #15151F;
-  --card-foreground: #E5E4E2;
-  --popover: #15151F;
-  --popover-foreground: #E5E4E2;
-  --primary: #B87333;
-  --primary-foreground: #0A0A0F;
-  --secondary: #1A1A24;
-  --secondary-foreground: #E5E4E2;
-  --muted: #1A1A24;
-  --muted-foreground: rgba(229, 228, 226, 0.55);
-  --accent: #B87333;
-  --accent-foreground: #0A0A0F;
-  --destructive: #C4413A;
-  --border: rgba(255, 255, 255, 0.08);
-  --input: #1A1A24;
-  --ring: #B87333;
-}
+/* Override dark con alta especificidad para pisar @theme de Tailwind 4 */
+
 
 @layer base {
   * {
@@ -836,3 +903,61 @@ html {
   }
 }
 
+
+/* =========================================================
+   OVERRIDES FUERA DE @LAYER — máxima especificidad
+   Para que bg-obsidian, text-platinum, etc. respondan al tema
+   ========================================================= */
+.bg-obsidian { background-color: var(--color-obsidian) !important; }
+.bg-graphite { background-color: var(--color-graphite) !important; }
+.bg-graphite-soft { background-color: var(--color-graphite-soft) !important; }
+.text-platinum { color: var(--color-platinum) !important; }
+.text-copper { color: var(--color-copper) !important; }
+.text-copper-bright { color: var(--color-copper-bright) !important; }
+.text-copper-deep { color: var(--color-copper-deep) !important; }
+.border-copper { border-color: var(--color-copper) !important; }
+.bg-copper { background-color: var(--color-copper) !important; }
+
+.text-platinum\/85 { color: var(--color-platinum) !important; opacity: 0.85; }
+.text-platinum\/80 { color: var(--color-platinum) !important; opacity: 0.80; }
+.text-platinum\/70 { color: var(--color-platinum) !important; opacity: 0.70; }
+.text-platinum\/65 { color: var(--color-platinum) !important; opacity: 0.65; }
+.text-platinum\/60 { color: var(--color-platinum) !important; opacity: 0.60; }
+.text-platinum\/55 { color: var(--color-platinum) !important; opacity: 0.55; }
+.text-platinum\/50 { color: var(--color-platinum) !important; opacity: 0.50; }
+.text-platinum\/45 { color: var(--color-platinum) !important; opacity: 0.45; }
+.text-platinum\/40 { color: var(--color-platinum) !important; opacity: 0.40; }
+.text-platinum\/35 { color: var(--color-platinum) !important; opacity: 0.35; }
+.text-platinum\/30 { color: var(--color-platinum) !important; opacity: 0.30; }
+
+/* =========================================================
+   OVERRIDES FINALES — FUERA de cualquier @layer
+   Máxima precedencia, sin !important
+   ========================================================= */
+html.light, :root.light {
+  --color-obsidian: #F5F1EA;
+  --color-graphite: #EAE4DA;
+  --color-graphite-soft: #F0EBE2;
+  --color-platinum: #1A1A1F;
+  --color-platinum-dim: rgba(26, 26, 31, 0.65);
+  --color-platinum-mute: rgba(26, 26, 31, 0.45);
+  --color-copper: #8A5526;
+  --color-copper-bright: #B87333;
+  --color-copper-deep: #6B3D1A;
+  --color-glass-border: rgba(0, 0, 0, 0.08);
+  --color-glass-bg: rgba(245, 241, 234, 0.7);
+}
+
+html.dark, :root.dark {
+  --color-obsidian: #0A0A0F;
+  --color-graphite: #15151F;
+  --color-graphite-soft: #1A1A24;
+  --color-platinum: #E5E4E2;
+  --color-platinum-dim: rgba(229, 228, 226, 0.65);
+  --color-platinum-mute: rgba(229, 228, 226, 0.40);
+  --color-copper: #B87333;
+  --color-copper-bright: #D89048;
+  --color-copper-deep: #8A5526;
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+  --color-glass-bg: rgba(21, 21, 31, 0.6);
+}

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ThemeToggle } from "./theme-toggle";
 
 const links = [
   { label: "Mercado", href: "#paradoja" },
@@ -59,7 +60,8 @@ export function Navbar() {
           ))}
         </div>
 
-        <div className="hidden lg:block">
+        <div className="hidden lg:flex items-center gap-4">
+          <ThemeToggle />
           <a
             href="#concierge"
             className="text-sm font-mono-lux uppercase tracking-wider text-copper hover:text-copper-bright transition-colors"
@@ -68,13 +70,16 @@ export function Navbar() {
           </a>
         </div>
 
-        <button
-          onClick={() => setOpen((v) => !v)}
-          className="lg:hidden p-2 -mr-2 text-platinum"
-          aria-label="Abrir menú"
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
+        <div className="lg:hidden flex items-center gap-2">
+          <ThemeToggle />
+          <button
+            onClick={() => setOpen((v) => !v)}
+            className="p-2 -mr-2 text-platinum"
+            aria-label="Abrir menú"
+          >
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </nav>
 
       <AnimatePresence>
@@ -104,6 +109,12 @@ export function Navbar() {
               >
                 Solicitar Audiencia
               </a>
+              <div className="mt-3 flex items-center justify-center gap-2 pt-3 border-t border-white/[0.06]">
+                <span className="font-mono-lux text-[10px] uppercase tracking-widest text-platinum/40">
+                  Tema:
+                </span>
+                <ThemeToggle />
+              </div>
             </div>
           </motion.div>
         )}

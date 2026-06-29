@@ -1,0 +1,41 @@
+/* Theme overrides — cargado después de globals.css */
+/* Máxima precedencia para sobrescribir @theme de Tailwind 4 */
+
+html.light, :root.light, html:not(.dark) {
+  --color-obsidian: #F5F1EA !important;
+  --color-graphite: #EAE4DA !important;
+  --color-graphite-soft: #F0EBE2 !important;
+  --color-platinum: #1A1A1F !important;
+  --color-platinum-dim: rgba(26, 26, 31, 0.65) !important;
+  --color-platinum-mute: rgba(26, 26, 31, 0.45) !important;
+  --color-copper: #8A5526 !important;
+  --color-copper-bright: #B87333 !important;
+  --color-copper-deep: #6B3D1A !important;
+  --color-glass-border: rgba(0, 0, 0, 0.08) !important;
+  --color-glass-bg: rgba(245, 241, 234, 0.7) !important;
+}
+
+html.dark, :root.dark {
+  --color-obsidian: #0A0A0F !important;
+  --color-graphite: #15151F !important;
+  --color-graphite-soft: #1A1A24 !important;
+  --color-platinum: #E5E4E2 !important;
+  --color-platinum-dim: rgba(229, 228, 226, 0.65) !important;
+  --color-platinum-mute: rgba(229, 228, 226, 0.40) !important;
+  --color-copper: #B87333 !important;
+  --color-copper-bright: #D89048 !important;
+  --color-copper-deep: #8A5526 !important;
+  --color-glass-border: rgba(255, 255, 255, 0.08) !important;
+  --color-glass-bg: rgba(21, 21, 31, 0.6) !important;
+}
+
+/* Clases utilitarias que deben responder al tema */
+.bg-obsidian { background-color: var(--color-obsidian) !important; }
+.bg-graphite { background-color: var(--color-graphite) !important; }
+.bg-graphite-soft { background-color: var(--color-graphite-soft) !important; }
+.text-platinum { color: var(--color-platinum) !important; }
+.text-copper { color: var(--color-copper) !important; }
+.text-copper-bright { color: var(--color-copper-bright) !important; }
+.text-copper-deep { color: var(--color-copper-deep) !important; }
+.border-copper { border-color: var(--color-copper) !important; }
+.bg-copper { background-color: var(--color-copper) !important; }
