@@ -62,12 +62,18 @@ export function Footer() {
             <ul className="space-y-3">
               {["Manifiesto", "Estudio", "Prensa", "Carreras"].map((l) => (
                 <li key={l}>
-                  <a
-                    href="#"
-                    className="text-platinum/65 hover:text-platinum transition-colors text-sm"
+                  <span
+                    aria-disabled="true"
+                    role="link"
+                    tabIndex={0}
+                    title="Próximamente"
+                    className="text-platinum/40 text-sm cursor-not-allowed flex items-center gap-1.5 group"
                   >
                     {l}
-                  </a>
+                    <span className="font-mono-lux text-[9px] uppercase tracking-wider text-copper/40 opacity-0 group-hover:opacity-100 transition-opacity">
+                      · próximamente
+                    </span>
+                  </span>
                 </li>
               ))}
             </ul>
@@ -79,9 +85,25 @@ export function Footer() {
               / Contacto
             </div>
             <ul className="space-y-3 text-sm">
-              <li className="text-platinum/65">concierge@insign.co</li>
-              <li className="text-platinum/65">+34 600 000 000</li>
-              <li className="text-platinum/65">Madrid · CDMX · NYC</li>
+              <li>
+                <a
+                  href="mailto:concierge@INSIGN.omnilogic.com.mx"
+                  className="text-platinum/65 hover:text-platinum transition-colors"
+                >
+                  concierge@INSIGN.omnilogic.com.mx
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://wa.me/525500000000"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-platinum/65 hover:text-platinum transition-colors"
+                >
+                  +52 55 0000 0000
+                </a>
+              </li>
+              <li className="text-platinum/65">CDMX · Madrid · NYC</li>
             </ul>
             <a
               href="#concierge"
@@ -96,7 +118,7 @@ export function Footer() {
           <div className="pt-10 border-t border-white/[0.05] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div className="flex flex-col lg:flex-row items-start lg:items-center gap-4 lg:gap-8">
               <span className="font-mono-lux text-[10px] uppercase tracking-widest text-platinum/35">
-                © 2026 INSIGN S.L.
+                © 2026 INSIGN · Omnilogic
               </span>
               <span className="font-mono-lux text-[10px] uppercase tracking-widest text-platinum/35">
                 Insignia verificada · Emitida por Nexus Themis
@@ -106,13 +128,13 @@ export function Footer() {
               </span>
             </div>
             <div className="flex items-center gap-4">
-              <a href="#" className="text-platinum/40 hover:text-platinum transition-colors text-xs">
+              <a href="/privacidad" className="text-platinum/40 hover:text-platinum transition-colors text-xs">
                 Privacidad
               </a>
-              <a href="#" className="text-platinum/40 hover:text-platinum transition-colors text-xs">
+              <a href="/terminos" className="text-platinum/40 hover:text-platinum transition-colors text-xs">
                 Términos
               </a>
-              <a href="#" className="text-platinum/40 hover:text-platinum transition-colors text-xs">
+              <a href="/cookies" className="text-platinum/40 hover:text-platinum transition-colors text-xs">
                 Cookies
               </a>
             </div>

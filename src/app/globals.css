@@ -316,10 +316,20 @@
 
   /* Cobre gradient text */
   .text-copper-gradient {
+    /* Fallback accesible: si background-clip no soporta text,
+       el texto sigue siendo legible en cobre sólido. */
+    color: var(--color-copper);
     background: linear-gradient(135deg, #D89048 0%, #B87333 50%, #8A5526 100%);
     -webkit-background-clip: text;
     background-clip: text;
-    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+  /* Si el navegador no soporta background-clip: text,
+     anula el -webkit-text-fill-color para mostrar el fallback */
+  @supports not ((background-clip: text) or (-webkit-background-clip: text)) {
+    .text-copper-gradient {
+      -webkit-text-fill-color: currentColor;
+    }
   }
 
   /* Mask reveal para titulos */
