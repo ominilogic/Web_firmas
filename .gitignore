@@ -1,7 +1,10 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# =========================================================
+# INSIGN — .gitignore
+# Next.js 16 + TypeScript + Tailwind CSS 4 + Bun
+# =========================================================
 
-# dependencies
-node_modules
+# ── Dependencias ──
+node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -9,46 +12,95 @@ node_modules
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
+bun.lockb
 
-# testing
-/coverage
-
-# next.js
+# ── Next.js ──
 /.next/
 /out/
-
-# production
 /build
+next-env.d.ts
 
-# misc
-.DS_Store
-*.pem
+# ── Producción ──
+/dist
+/standalone
 
-# debug
+# ── Entorno y secrets ──
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+!.env.example
+
+# ── Base de datos ──
+db/*.db
+db/*.db-journal
+db/*.sqlite
+db/*.sqlite3
+/prisma/migrations/dev.db*
+
+# ── Logs ──
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-.pnpm-debug.log*
+pnpm-debug.log*
+dev.log
+server.log
+*.log
 
-# env files (can opt-in for committing if needed)
-.env*
+# ── Testing ──
+/coverage
+.nyc_output
 
-# vercel
+# ── Misceláneo del SO ──
+.DS_Store
+Thumbs.db
+*.pem
+*.tmp
+*.swp
+*~
+
+# ── IDE / Editores ──
+.vscode/
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+
+# ── Archivos temporales del sandbox ──
+.zscripts/dev.pid
+.zscripts/*.pid
+*.pid
+
+# ── Screenshots de auditoría y descargas temporales ──
+download/*.png
+download/*.jpg
+download/*.jpeg
+download/*.webp
+search_*.json
+
+# ── Cache ──
+.cache/
+.eslintcache
+.turbo/
+*.tsbuildinfo
+
+# ── Vercel ──
 .vercel
 
-
-# typescript
+# ── TypeScript ──
 *.tsbuildinfo
-next-env.d.ts
-local-*
-.claude
-.z-ai-config
-*.log
-dev.log
-dev.out.log
-test
-prompt
 
-server.log
-# Skills directory
-/skills/
+# ── PassKit / Wallet (certificados — NUNCA committear) ──
+*.p12
+*.pem
+certificates/
+apple-wallet-cert/
+google-wallet-key.json
+
+# ── Stripe ──
+stripe-secret-key*
