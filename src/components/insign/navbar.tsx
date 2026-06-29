@@ -6,11 +6,11 @@ import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { label: "El problema", href: "#problema" },
+  { label: "Mercado", href: "#paradoja" },
   { label: "La insignia", href: "#insign" },
   { label: "Beneficios", href: "#beneficios" },
-  { label: "Cómo funciona", href: "#flujo" },
-  { label: "Prueba social", href: "#prueba-social" },
+  { label: "Machotes", href: "#machotes" },
+  { label: "Consola PRO", href: "#reverse-trial" },
   { label: "Inversión", href: "#inversion" },
   { label: "Dudas", href: "#faq" },
 ];

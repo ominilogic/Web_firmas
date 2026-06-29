@@ -150,6 +150,89 @@ export function HowItWorks() {
             ))}
           </div>
         </div>
+
+        {/* SOP interno de 25 minutos — transparencia operativa */}
+        <Reveal delay={0.1}>
+          <div className="mt-24 lg:mt-32 relative rounded-3xl border border-white/[0.06] bg-graphite/40 p-8 lg:p-12 overflow-hidden">
+            <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-[400px] h-[400px] rounded-full bg-copper/5 blur-[100px] pointer-events-none" />
+
+            <div className="relative grid lg:grid-cols-[1fr_2fr] gap-8 lg:gap-12 items-start">
+              <div>
+                <div className="font-mono-lux text-[10px] uppercase tracking-widest text-copper mb-3">
+                  / SOP interno · El reloj del estudio
+                </div>
+                <h3 className="font-display text-3xl lg:text-4xl font-semibold tracking-tight text-balance mb-4">
+                  Lo que ocurre en nuestro lado,
+                  <span className="text-copper-gradient"> minuto a minuto.</span>
+                </h3>
+                <p className="text-platinum/55 leading-relaxed">
+                  Mientras tú vives tu día, el estudio ejecuta una coreografía
+                  de 25 minutos que entrega lujo a escala. Sin reuniones. Sin
+                  ida y vuelta. Sin plantillas vacías.
+                </p>
+              </div>
+
+              <div className="grid sm:grid-cols-3 gap-px bg-white/[0.05] rounded-2xl overflow-hidden border border-white/[0.05]">
+                {[
+                  {
+                    t: "15:00",
+                    label: "Inyección",
+                    desc: "Sube foto editorial (preset B/N alto contraste), pega el manifiesto redactado, ajusta los 3 casos de la Bóveda en Sanity.",
+                  },
+                  {
+                    t: "05:00",
+                    label: "Generación",
+                    desc: "Script de Node.js toma los datos de Sanity y genera el .pkpass (Apple) + el JSON para Google Wallet.",
+                  },
+                  {
+                    t: "01:00",
+                    label: "Publicación",
+                    desc: "Clic en Publish. Next.js hace revalidatePath. El concierge envía el paquete por WhatsApp al cliente.",
+                  },
+                ].map((s, i) => (
+                  <motion.div
+                    key={s.label}
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: i * 0.12 }}
+                    className="bg-graphite p-5 lg:p-6"
+                  >
+                    <div className="flex items-baseline justify-between mb-3">
+                      <span className="font-display text-3xl lg:text-4xl font-semibold text-copper-gradient">
+                        {s.t}
+                      </span>
+                      <span className="font-mono-lux text-[10px] uppercase tracking-widest text-platinum/35">
+                        min
+                      </span>
+                    </div>
+                    <div className="font-mono-lux text-[10px] uppercase tracking-widest text-copper mb-2">
+                      Fase 0{i + 1}
+                    </div>
+                    <div className="font-display text-base font-medium text-platinum mb-2">
+                      {s.label}
+                    </div>
+                    <p className="text-xs text-platinum/50 leading-relaxed">
+                      {s.desc}
+                    </p>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            <div className="relative mt-8 pt-6 border-t border-white/[0.05] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="font-mono-lux text-[10px] uppercase tracking-widest text-platinum/40">
+                Total: 21 minutos operativos + 4 minutos de QA
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-copper animate-pulse" />
+                <span className="font-mono-lux text-[10px] uppercase tracking-widest text-copper-bright">
+                  SLA del estudio · &lt; 24h entrega completa
+                </span>
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
