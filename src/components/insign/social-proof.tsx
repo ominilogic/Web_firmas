@@ -83,7 +83,7 @@ export function SocialProof() {
         <div className="flex items-center gap-3 mb-6">
           <span className="mono-tag">06 · Prueba Social</span>
         </div>
-        <h2 className="font-display font-semibold text-4xl lg:text-5xl xl:text-6xl leading-[1.02] tracking-[-0.02em] text-balance max-w-[900px]">
+        <h2 className="font-display font-semibold text-4xl lg:text-5xl xl:text-6xl leading-[1.02] tracking-[-0.02em] text-balance kinetic-display max-w-[900px]">
           <MaskReveal>
             No eres el primero en probar
           </MaskReveal>

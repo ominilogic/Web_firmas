@@ -257,7 +257,7 @@ export function InsigniaShowcase() {
     <section
       id="showcase"
       ref={ref}
-      className="relative py-28 lg:py-40 overflow-hidden"
+      className="relative py-28 lg:py-40 overflow-hidden cursor-aware"
     >
       {/* Glow ambiental */}
       <div className="absolute inset-0 pointer-events-none">
@@ -270,7 +270,7 @@ export function InsigniaShowcase() {
           <div className="flex items-center gap-3 mb-6">
             <span className="mono-tag">El Producto Final · La Insignia</span>
           </div>
-          <h2 className="font-display font-semibold text-4xl lg:text-5xl xl:text-6xl leading-[1.02] tracking-[-0.02em] text-balance">
+          <h2 className="font-display font-semibold text-4xl lg:text-5xl xl:text-6xl leading-[1.02] tracking-[-0.02em] text-balance kinetic-display">
             <MaskReveal>Lo que tu contacto ve</MaskReveal>
             <MaskReveal delay={0.1}>
               cuando <span className="text-copper-gradient">escanea tu QR.</span>

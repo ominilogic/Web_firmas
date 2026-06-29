@@ -42,7 +42,7 @@ export function HowItWorks() {
     <section
       id="flujo"
       ref={ref}
-      className="relative py-28 lg:py-40 bg-graphite overflow-hidden"
+      className="relative py-28 lg:py-40 bg-graphite overflow-hidden cursor-aware noise-texture"
     >
       {/* Patrón sutil */}
       <div
@@ -58,7 +58,7 @@ export function HowItWorks() {
           <div className="flex items-center gap-3 mb-6">
             <span className="mono-tag">05 · Flujo Concierge</span>
           </div>
-          <h2 className="font-display font-semibold text-4xl lg:text-5xl xl:text-6xl leading-[1.02] tracking-[-0.02em] text-balance">
+          <h2 className="font-display font-semibold text-4xl lg:text-5xl xl:text-6xl leading-[1.02] tracking-[-0.02em] text-balance kinetic-display">
             <MaskReveal>Te entregamos tu primera</MaskReveal>
             <MaskReveal delay={0.1}>
               <span className="text-copper-gradient">INSIGN</span> en 3 pasos.
@@ -124,7 +124,7 @@ export function HowItWorks() {
                   </div>
 
                   <div className="flex items-start gap-5 mb-5">
-                    <div className="font-display text-5xl lg:text-6xl font-semibold text-copper/15 leading-none">
+                    <div className="font-display text-5xl lg:text-6xl font-semibold text-copper/20 leading-none text-stroke-copper">
                       {s.n}
                     </div>
                     <div className="shrink-0 w-12 h-12 rounded-xl bg-graphite-soft border border-copper/25 grid place-items-center mt-1">

@@ -44,7 +44,7 @@ export function SpotlightCard({
         delay: index * 0.1,
       }}
       className={cn(
-        "card-graphite bento-spotlight p-8 group transition-colors duration-300",
+        "card-graphite bento-spotlight spatial-card p-8 group transition-colors duration-300",
         "hover:border-copper/30",
         className
       )}

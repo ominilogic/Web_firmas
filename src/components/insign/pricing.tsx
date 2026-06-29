@@ -25,14 +25,14 @@ export function Pricing() {
   return (
     <section
       id="inversion"
-      className="relative py-28 lg:py-40 bg-graphite overflow-hidden"
+      className="relative py-28 lg:py-40 bg-graphite overflow-hidden cursor-aware noise-texture"
     >
       <div className="relative max-w-[1400px] mx-auto px-6 lg:px-10">
         <div className="max-w-[760px] mb-16 lg:mb-20">
           <div className="flex items-center gap-3 mb-6">
             <span className="mono-tag">07 · Inversión</span>
           </div>
-          <h2 className="font-display font-semibold text-4xl lg:text-5xl xl:text-6xl leading-[1.02] tracking-[-0.02em] text-balance">
+          <h2 className="font-display font-semibold text-4xl lg:text-5xl xl:text-6xl leading-[1.02] tracking-[-0.02em] text-balance kinetic-display">
             <MaskReveal>Menos que lo que ya gastas</MaskReveal>
             <MaskReveal delay={0.1}>
               en <span className="text-copper-gradient">tarjetas de papel</span> de lujo.

@@ -253,6 +253,9 @@ export function Hero() {
           </div>
         </div>
 
+        {/* Hairline glow divisor */}
+        <div className="hairline-glow mt-20 max-w-[800px] mx-auto" />
+
         {/* Indicador de scroll */}
         <motion.div
           initial={{ opacity: 0 }}

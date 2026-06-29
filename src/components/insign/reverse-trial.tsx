@@ -37,7 +37,7 @@ export function ReverseTrial() {
     <section
       id="reverse-trial"
       ref={ref}
-      className="relative py-28 lg:py-40 bg-graphite overflow-hidden"
+      className="relative py-28 lg:py-40 bg-graphite overflow-hidden cursor-aware noise-texture"
     >
       {/* Glow ambiental */}
       <div className="absolute inset-0 pointer-events-none">
@@ -51,7 +51,7 @@ export function ReverseTrial() {
           <div className="flex items-center gap-3 mb-6">
             <span className="mono-tag">Reverse Trial · La Consola</span>
           </div>
-          <h2 className="font-display font-semibold text-4xl lg:text-5xl xl:text-6xl leading-[1.02] tracking-[-0.02em] text-balance">
+          <h2 className="font-display font-semibold text-4xl lg:text-5xl xl:text-6xl leading-[1.02] tracking-[-0.02em] text-balance kinetic-display">
             <MaskReveal>Catorce días de poder absoluto.</MaskReveal>
             <MaskReveal delay={0.1}>
               Después, <span className="text-copper-gradient">no podrás volver</span>
@@ -83,8 +83,7 @@ export function ReverseTrial() {
                   app.insign.co / dashboard
                 </div>
               </div>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-copper/30 bg-copper/5">
-                <span className="w-1.5 h-1.5 rounded-full bg-copper animate-pulse" />
+              <div className="pill-live">
                 <span className="font-mono-lux text-[10px] uppercase tracking-widest text-copper-bright">
                   PRO · Renueva en 42 días
                 </span>

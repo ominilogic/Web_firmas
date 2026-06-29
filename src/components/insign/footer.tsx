@@ -22,8 +22,7 @@ export function Footer() {
               La insignia ejecutiva para profesionales que entienden que la
               primera impresión ya no se imprime. Se activa.
             </p>
-            <div className="mt-6 inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-copper/25 bg-copper/5">
-              <span className="w-1.5 h-1.5 rounded-full bg-copper animate-pulse" />
+            <div className="mt-6 pill-live">
               <span className="font-mono-lux text-[10px] uppercase tracking-wider text-copper-bright">
                 Edición 2026 · Operando
               </span>

@@ -124,7 +124,7 @@ export function Concierge() {
   return (
     <section
       id="concierge"
-      className="relative py-28 lg:py-40 bg-graphite overflow-hidden"
+      className="relative py-28 lg:py-40 bg-graphite overflow-hidden cursor-aware noise-texture"
     >
       {/* Glow ambiental */}
       <div className="absolute inset-0 pointer-events-none">
@@ -136,7 +136,7 @@ export function Concierge() {
           <div className="flex items-center justify-center gap-3 mb-6">
             <span className="mono-tag">09 · Concierge</span>
           </div>
-          <h2 className="font-display font-semibold text-4xl lg:text-5xl xl:text-6xl leading-[1.02] tracking-[-0.02em] text-balance">
+          <h2 className="font-display font-semibold text-4xl lg:text-5xl xl:text-6xl leading-[1.02] tracking-[-0.02em] text-balance kinetic-display">
             <MaskReveal>
               Diseñamos tu primera <span className="text-copper-gradient">INSIGN</span>
             </MaskReveal>

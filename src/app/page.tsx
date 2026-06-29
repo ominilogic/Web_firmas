@@ -15,6 +15,7 @@ import { FAQ } from "@/components/insign/faq";
 import { Concierge } from "@/components/insign/concierge";
 import { Footer } from "@/components/insign/footer";
 import { CursorSpotlight } from "@/components/insign/cursor-spotlight";
+import { BackToTop } from "@/components/insign/back-to-top";
 
 export default function Home() {
   return (
@@ -52,6 +53,7 @@ export default function Home() {
         <Concierge />
       </div>
       <Footer />
+      <BackToTop />
     </main>
   );
 }

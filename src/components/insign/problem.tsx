@@ -58,7 +58,7 @@ export function Problem() {
             <div className="flex items-center gap-3 mb-6">
               <span className="mono-tag">02 · El Dolor</span>
             </div>
-            <h2 className="font-display font-semibold text-4xl lg:text-5xl xl:text-6xl leading-[1.02] tracking-[-0.02em] text-balance">
+            <h2 className="font-display font-semibold text-4xl lg:text-5xl xl:text-6xl leading-[1.02] tracking-[-0.02em] text-balance kinetic-display">
               <MaskReveal>Tu tarjeta actual dice</MaskReveal>
               <MaskReveal delay={0.1}>
                 <span className="text-platinum/40">mucho de ti.</span>

@@ -535,6 +535,9 @@
      Variables CSS actualizadas por un listener global en page.
      Se usa para mover un glow sutil que sigue el cursor en cualquier
      sección con .cursor-aware. */
+  .cursor-aware {
+    position: relative;
+  }
   .cursor-aware::before {
     content: "";
     position: absolute;
@@ -547,6 +550,11 @@
     );
     transition: opacity 0.4s var(--ease-luxury);
     z-index: 0;
+  }
+  /* Asegurar que todo el contenido directo quede encima del ::before */
+  .cursor-aware > * {
+    position: relative;
+    z-index: 1;
   }
 
   /* ── SPATIAL DEPTH ──

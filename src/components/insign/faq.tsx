@@ -35,7 +35,7 @@ const faqs = [
 
 export function FAQ() {
   return (
-    <section id="faq" className="relative py-28 lg:py-40 overflow-hidden">
+    <section id="faq" className="relative py-28 lg:py-40 overflow-hidden cursor-aware">
       <div className="relative max-w-[1100px] mx-auto px-6 lg:px-10">
         <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-20">
           {/* Izquierda: título */}
@@ -43,7 +43,7 @@ export function FAQ() {
             <div className="flex items-center gap-3 mb-6">
               <span className="mono-tag">08 · Dudas</span>
             </div>
-            <h2 className="font-display font-semibold text-4xl lg:text-5xl xl:text-6xl leading-[1.02] tracking-[-0.02em] text-balance">
+            <h2 className="font-display font-semibold text-4xl lg:text-5xl xl:text-6xl leading-[1.02] tracking-[-0.02em] text-balance kinetic-display">
               <MaskReveal>Lo que un ejecutivo</MaskReveal>
               <MaskReveal delay={0.1}>
                 <span className="text-copper-gradient">pregunta</span> antes.
