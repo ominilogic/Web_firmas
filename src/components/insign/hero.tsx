@@ -124,6 +124,14 @@ export function Hero() {
                 </div>
               ))}
             </motion.div>
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={inView ? { opacity: 1 } : {}}
+              transition={{ duration: 1, delay: 1.05 }}
+              className="mt-4 text-[11px] font-mono-lux uppercase tracking-widest text-platinum/35"
+            >
+              Datos de pilotos INSIGN 2026 · Activaciones concierge verificadas
+            </motion.p>
           </div>
 
           {/* ── Columna derecha: mockup del teléfono con la insignia ── */}

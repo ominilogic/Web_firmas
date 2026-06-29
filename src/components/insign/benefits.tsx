@@ -3,6 +3,7 @@
 import { SpotlightCard } from "./spotlight-card";
 import { Reveal, MaskReveal } from "./reveal";
 import { Sparkles, Zap, Search, TrendingDown } from "lucide-react";
+import { MagneticButton } from "./magnetic-button";
 
 const benefits = [
   {
@@ -78,6 +79,26 @@ export function Benefits() {
             </SpotlightCard>
           ))}
         </div>
+
+        <Reveal delay={0.15}>
+          <div className="mt-10 lg:mt-12 rounded-3xl border border-copper/25 bg-copper/5 px-6 py-6 lg:px-8 lg:py-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div>
+              <p className="font-mono-lux text-[10px] uppercase tracking-widest text-copper/70 mb-2">
+                Prueba guiada · Sin tarjeta de crédito
+              </p>
+              <h3 className="font-display text-2xl lg:text-3xl font-medium text-platinum tracking-tight">
+                Si ya lo ves claro, no necesitas terminar toda la página.
+              </h3>
+              <p className="mt-2 text-platinum/60 leading-relaxed max-w-[680px]">
+                El concierge recopila tu perfil en menos de 90 segundos y el
+                estudio prepara tu primera insignia en menos de 24 horas.
+              </p>
+            </div>
+            <MagneticButton href="#concierge" variant="primary" className="shrink-0">
+              Crear mi insignia de prueba
+            </MagneticButton>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
