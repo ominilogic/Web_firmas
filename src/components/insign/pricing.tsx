@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import { Reveal, MaskReveal } from "./reveal";
 import { Check, X } from "lucide-react";
 
@@ -22,6 +23,11 @@ const rightColumn = [
 ];
 
 export function Pricing() {
+  const [boxes, setBoxes] = useState(1);
+  const paperCost = boxes * 480;
+  const annualCost = 390;
+  const yearlySavings = useMemo(() => Math.max(paperCost - annualCost, 0), [paperCost]);
+
   return (
     <section
       id="inversion"
@@ -183,6 +189,66 @@ export function Pricing() {
                 <p className="text-sm text-platinum/55 leading-relaxed">{p.d}</p>
               </div>
             ))}
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.25}>
+          <div className="mt-8 rounded-3xl border border-white/[0.08] bg-obsidian/35 p-6 lg:p-8">
+            <div className="grid lg:grid-cols-[1fr_0.9fr] gap-8 lg:items-center">
+              <div>
+                <p className="font-mono-lux text-[10px] uppercase tracking-widest text-copper/70 mb-3">
+                  Calculadora rápida
+                </p>
+                <h3 className="font-display text-2xl lg:text-3xl font-medium text-platinum tracking-tight">
+                  Personaliza el ancla contra tu gasto real en papel.
+                </h3>
+                <p className="mt-3 text-platinum/60 leading-relaxed">
+                  Ajusta cuántas cajas premium de 1.000 tarjetas imprimes al año.
+                  La comparación usa el coste de referencia mostrado en esta sección.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-copper/25 bg-copper/5 p-5">
+                <label
+                  htmlFor="paper-boxes"
+                  className="font-mono-lux text-[10px] uppercase tracking-widest text-platinum/45"
+                >
+                  Cajas premium al año
+                </label>
+                <div className="mt-4 flex items-center gap-4">
+                  <input
+                    id="paper-boxes"
+                    type="range"
+                    min={1}
+                    max={6}
+                    value={boxes}
+                    onChange={(event) => setBoxes(Number(event.target.value))}
+                    className="w-full accent-copper"
+                  />
+                  <span className="w-12 text-right font-display text-3xl font-semibold text-platinum editorial-number">
+                    {boxes}
+                  </span>
+                </div>
+                <div className="mt-6 grid grid-cols-2 gap-3">
+                  <div className="rounded-xl border border-white/[0.06] bg-graphite/50 p-4">
+                    <div className="font-mono-lux text-[9px] uppercase tracking-widest text-platinum/40">
+                      Papel estimado
+                    </div>
+                    <div className="mt-2 font-display text-2xl font-semibold text-platinum">
+                      ${paperCost}
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-copper/30 bg-copper/10 p-4">
+                    <div className="font-mono-lux text-[9px] uppercase tracking-widest text-copper/70">
+                      Ahorro potencial
+                    </div>
+                    <div className="mt-2 font-display text-2xl font-semibold text-platinum">
+                      ${yearlySavings}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </Reveal>
       </div>

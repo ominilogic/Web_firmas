@@ -45,6 +45,7 @@ export function Concierge() {
   const [whatsapp, setWhatsapp] = useState("");
   const [profile, setProfile] = useState("");
   const [project, setProject] = useState("");
+  const [error, setError] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -57,6 +58,7 @@ export function Concierge() {
   }, [messages, step]);
 
   const start = () => {
+    setError("");
     setStarted(true);
     setMessages([
       {
@@ -76,6 +78,7 @@ export function Concierge() {
     }, 500);
 
   const chooseProfile = (p: string) => {
+    setError("");
     setProfile(p);
     pushUser(p);
     pushBot({
@@ -86,6 +89,7 @@ export function Concierge() {
   };
 
   const chooseProject = (p: string) => {
+    setError("");
     setProject(p);
     pushUser(p);
     pushBot({
@@ -95,7 +99,11 @@ export function Concierge() {
   };
 
   const submitName = () => {
-    if (!text.trim()) return;
+    if (!text.trim()) {
+      setError("Escribe tu nombre para que el estudio pueda personalizar el briefing.");
+      return;
+    }
+    setError("");
     setName(text.trim());
     pushUser(text.trim());
     setText("");
@@ -106,9 +114,15 @@ export function Concierge() {
   };
 
   const submitWhatsapp = () => {
-    if (!text.trim()) return;
-    setWhatsapp(text.trim());
-    pushUser(text.trim());
+    const normalized = text.trim();
+    const digits = normalized.replace(/\D/g, "");
+    if (digits.length < 8) {
+      setError("Incluye un WhatsApp válido con código de país o lada.");
+      return;
+    }
+    setError("");
+    setWhatsapp(normalized);
+    pushUser(normalized);
     setText("");
     pushBot({
       text: `Recibido. En menos de 24 horas un miembro del estudio te escribe por WhatsApp con tu insignia lista para activar. Mientras tanto, te dejo el enlace de acceso directo al dashboard de concierge.`,
@@ -120,6 +134,11 @@ export function Concierge() {
     if (step === STEPS.askName) submitName();
     else if (step === STEPS.askWhatsapp) submitWhatsapp();
   };
+
+  const inputId = "concierge-response";
+  const helpId = "concierge-response-help";
+  const errorId = "concierge-response-error";
+  const isWhatsappStep = step === STEPS.askWhatsapp;
 
   return (
     <section
@@ -301,38 +320,64 @@ export function Concierge() {
 
             {/* Input */}
             {started && step !== STEPS.done && (
-              <div className="px-4 lg:px-6 py-4 border-t border-white/[0.06] flex items-center gap-3">
-                <input
-                  type="text"
-                  value={text}
-                  onChange={(e) => setText(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") handleSend();
-                  }}
-                  placeholder={
-                    step === STEPS.askName
-                      ? "Tu nombre"
-                      : step === STEPS.askWhatsapp
-                        ? "+34 600 000 000"
-                        : "Escribe tu respuesta…"
-                  }
-                  className="flex-1 bg-graphite border border-white/[0.08] rounded-lg px-4 py-3 text-sm text-platinum placeholder:text-platinum/35 focus:outline-none focus:border-copper/50 focus:ring-2 focus:ring-copper/15 transition-all"
-                />
-                <button
-                  onClick={handleSend}
-                  disabled={!text.trim()}
-                  className="shrink-0 w-11 h-11 rounded-lg bg-gradient-to-br from-copper/30 to-graphite border border-copper/40 grid place-items-center disabled:opacity-40 disabled:cursor-not-allowed hover:bg-copper/20 transition-colors"
-                  aria-label="Enviar"
+              <div className="px-4 lg:px-6 py-4 border-t border-white/[0.06]">
+                <label
+                  htmlFor={inputId}
+                  className="sr-only"
                 >
-                  <Send size={16} className="text-copper" />
-                </button>
+                  {isWhatsappStep ? "Número de WhatsApp" : "Nombre para tu briefing INSIGN"}
+                </label>
+                <div className="flex items-center gap-3">
+                  <input
+                    id={inputId}
+                    type={isWhatsappStep ? "tel" : "text"}
+                    inputMode={isWhatsappStep ? "tel" : "text"}
+                    autoComplete={isWhatsappStep ? "tel" : "name"}
+                    value={text}
+                    onChange={(e) => {
+                      setText(e.target.value);
+                      if (error) setError("");
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") handleSend();
+                    }}
+                    placeholder={
+                      step === STEPS.askName
+                        ? "Tu nombre"
+                        : isWhatsappStep
+                          ? "+52 55 0000 0000"
+                          : "Escribe tu respuesta…"
+                    }
+                    aria-describedby={`${helpId}${error ? ` ${errorId}` : ""}`}
+                    aria-invalid={Boolean(error)}
+                    className="flex-1 bg-graphite border border-white/[0.08] rounded-lg px-4 py-3 text-sm text-platinum placeholder:text-platinum/35 focus:outline-none focus:border-copper/50 focus:ring-2 focus:ring-copper/15 transition-all"
+                  />
+                  <button
+                    onClick={handleSend}
+                    disabled={!text.trim()}
+                    className="shrink-0 w-11 h-11 rounded-lg bg-gradient-to-br from-copper/30 to-graphite border border-copper/40 grid place-items-center disabled:opacity-40 disabled:cursor-not-allowed hover:bg-copper/20 transition-colors"
+                    aria-label="Enviar respuesta al concierge"
+                  >
+                    <Send size={16} className="text-copper" />
+                  </button>
+                </div>
+                <p id={helpId} className="mt-2 text-[11px] leading-relaxed text-platinum/40">
+                  {isWhatsappStep
+                    ? "Usaremos este número solo para enviarte el enlace, QR y pases Wallet de tu prueba."
+                    : "Tu respuesta ayuda a personalizar la primera versión de tu insignia."}
+                </p>
+                {error && (
+                  <p id={errorId} role="alert" className="mt-2 text-xs text-copper-bright">
+                    {error}
+                  </p>
+                )}
               </div>
             )}
 
             {/* Footer microcopy */}
             <div className="px-6 py-3 border-t border-white/[0.04] bg-obsidian/40">
               <p className="text-[10px] font-mono-lux text-platinum/30 text-center uppercase tracking-widest">
-                Sin tarjeta de crédito · 14 días de prueba de guante blanco · Respuesta humana &lt; 4h
+                Sin tarjeta de crédito · 14 días de prueba · Datos usados solo para preparar tu insignia
               </p>
             </div>
           </div>

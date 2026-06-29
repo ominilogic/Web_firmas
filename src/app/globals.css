@@ -773,6 +773,29 @@
   }
 }
 
+@media (max-width: 767px) {
+  .mesh-gradient-animated {
+    animation: none !important;
+    background-size: 100% 100%;
+  }
+
+  .cursor-aware::before,
+  .bento-spotlight::before {
+    display: none;
+  }
+
+  .spatial-card:hover,
+  .btn-primary-lux:hover,
+  .btn-secondary-lux:hover,
+  .card-graphite:hover {
+    transform: none !important;
+  }
+
+  .marquee-track {
+    animation-duration: 60s;
+  }
+}
+
 @media (prefers-contrast: more) {
   :root {
     --platinum-mute: rgba(229, 228, 226, 0.7);

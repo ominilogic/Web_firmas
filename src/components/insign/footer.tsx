@@ -63,8 +63,6 @@ export function Footer() {
                 <li key={l}>
                   <span
                     aria-disabled="true"
-                    role="link"
-                    tabIndex={0}
                     title="Próximamente"
                     className="text-platinum/40 text-sm cursor-not-allowed flex items-center gap-1.5 group"
                   >
@@ -123,7 +121,7 @@ export function Footer() {
                 Insignia verificada · Emitida por Nexus Themis
               </span>
               <span className="font-mono-lux text-[10px] uppercase tracking-widest text-platinum/35">
-                GDPR · SOC 2 Type II
+                Privacidad alineada a GDPR · Auditoría SOC 2 en preparación
               </span>
             </div>
             <div className="flex items-center gap-4">

@@ -7,12 +7,9 @@ import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./theme-toggle";
 
 const links = [
-  { label: "Mercado", href: "#paradoja" },
-  { label: "La insignia", href: "#insign" },
+  { label: "Producto", href: "#insign" },
   { label: "Beneficios", href: "#beneficios" },
-  { label: "Machotes", href: "#machotes" },
-  { label: "Showcase", href: "#showcase" },
-  { label: "Consola PRO", href: "#reverse-trial" },
+  { label: "Cómo funciona", href: "#flujo" },
   { label: "Inversión", href: "#inversion" },
   { label: "Dudas", href: "#faq" },
 ];
@@ -66,7 +63,7 @@ export function Navbar() {
             href="#concierge"
             className="text-sm font-mono-lux uppercase tracking-wider text-copper hover:text-copper-bright transition-colors"
           >
-            Solicitar Audiencia
+            Crear mi insignia
           </a>
         </div>
 
@@ -107,7 +104,7 @@ export function Navbar() {
                 onClick={() => setOpen(false)}
                 className="mt-2 btn-primary-lux w-full"
               >
-                Solicitar Audiencia
+                Crear mi insignia de prueba
               </a>
               <div className="mt-3 flex items-center justify-center gap-2 pt-3 border-t border-white/[0.06]">
                 <span className="font-mono-lux text-[10px] uppercase tracking-widest text-platinum/40">
